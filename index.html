@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Vibe Check · What's your aura?</title>
+<meta name="description" content="Answer 6 playful questions and reveal your aura — a one-of-a-kind cosmic card you can share. 100% private, runs entirely on your device." />
+<meta property="og:title" content="Vibe Check · What's your aura?" />
+<meta property="og:description" content="Reveal your aura in 30 seconds. A gorgeous, shareable card. 100% private — nothing leaves your device." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0b0a1f" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0a1f; --bg2:#14102e; --ink:#f5f3ff; --muted:#b9b4d6;
+    --glass:rgba(255,255,255,0.06); --glass-brd:rgba(255,255,255,0.14);
+    --c1:#7122FA; --c2:#FF2079; --c3:#00E5FF;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    font-family:'Space Grotesk',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 800px at 15% -10%, rgba(113,34,250,.30), transparent 60%),
+      radial-gradient(1000px 700px at 110% 10%, rgba(255,32,121,.22), transparent 55%),
+      radial-gradient(900px 700px at 50% 120%, rgba(0,229,255,.18), transparent 60%),
+      linear-gradient(160deg,var(--bg),var(--bg2));
+    background-attachment:fixed; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:radial-gradient(1.2px 1.2px at 20% 30%, #fff7, transparent),
+      radial-gradient(1px 1px at 70% 60%, #fff5, transparent),
+      radial-gradient(1.4px 1.4px at 40% 80%, #fff6, transparent),
+      radial-gradient(1px 1px at 85% 25%, #fff5, transparent),
+      radial-gradient(1.1px 1.1px at 55% 15%, #fff5, transparent);
+    background-size:cover; animation:twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.25}to{opacity:.6}}
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px 20px 48px;min-height:100vh;display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:8px}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:conic-gradient(from 0deg,var(--c2),var(--c1),var(--c3),var(--c2));animation:spin 6s linear infinite;box-shadow:0 0 18px rgba(113,34,250,.8)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .brand b{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#d9d2ff}
+  .screen{flex:1;display:flex;flex-direction:column;justify-content:center;animation:fade .5s ease both}
+  .hide{display:none!important}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(38px,11vw,64px);line-height:.98;margin:.2em 0 .25em;letter-spacing:-.01em}
+  h1 .grad{background:linear-gradient(110deg,var(--c3),var(--c2) 45%,var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:17px;line-height:1.5;max-width:42ch;margin:0 auto 26px;text-align:center}
+  .center{text-align:center}
+  .orb-hero{width:min(72vw,260px);aspect-ratio:1;margin:6px auto 22px;position:relative}
+  .orb-hero canvas{width:100%;height:100%;display:block}
+  .btn{
+    appearance:none;border:none;cursor:pointer;font-family:inherit;font-weight:600;
+    font-size:17px;color:#10071f;padding:16px 28px;border-radius:999px;
+    background:linear-gradient(110deg,#00E5FF,#FF2079 55%,#7122FA);
+    background-size:200% 100%;box-shadow:0 10px 34px rgba(113,34,250,.45);
+    transition:transform .15s ease,background-position .6s ease,box-shadow .2s ease;
+  }
+  .btn:hover{background-position:100% 0;transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.99)}
+  .btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--glass-brd);box-shadow:none;font-weight:500}
+  .btn.full{width:100%}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .name-in{
+    width:100%;font-family:inherit;font-size:18px;color:var(--ink);text-align:center;
+    background:var(--glass);border:1px solid var(--glass-brd);border-radius:16px;padding:15px 16px;margin:0 auto 16px;outline:none;
+  }
+  .name-in::placeholder{color:#8d88ad}
+  .name-in:focus{border-color:rgba(0,229,255,.6);box-shadow:0 0 0 4px rgba(0,229,255,.12)}
+  .privacy{margin-top:26px;color:#938db6;font-size:12.5px;text-align:center;line-height:1.5}
+  .privacy b{color:#c8c2e8;font-weight:600}
+  .prog{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:22px}
+  .prog>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c3),var(--c2),var(--c1));transition:width .4s cubic-bezier(.4,0,.2,1)}
+  .qnum{color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  .q{font-family:'Fraunces',serif;font-size:clamp(26px,7vw,34px);line-height:1.1;margin:0 0 22px;font-weight:600}
+  .opts{display:flex;flex-direction:column;gap:12px}
+  .opt{
+    text-align:left;font-family:inherit;font-size:17px;color:var(--ink);cursor:pointer;
+    background:var(--glass);border:1px solid var(--glass-brd);border-radius:16px;padding:17px 18px;
+    display:flex;align-items:center;gap:14px;transition:transform .12s ease,border-color .2s,background .2s;
+  }
+  .opt:hover{border-color:rgba(255,255,255,.4);transform:translateX(4px)}
+  .opt .em{font-size:22px;filter:saturate(1.2)}
+  .opt:active{transform:scale(.99)}
+  .reveal{align-items:center;text-align:center}
+  .reveal .scan{font-family:'Fraunces',serif;font-size:26px;color:#d9d2ff;min-height:1.4em}
+  #card{
+    position:relative;border-radius:26px;overflow:hidden;padding:30px 26px 26px;text-align:center;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  #card .cardOrb{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  #card .cardInner{position:relative;z-index:1}
+  #card .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:14px}
+  #card .you{font-size:15px;color:rgba(255,255,255,.9);margin-bottom:2px;font-weight:500}
+  #card .aname{font-family:'Fraunces',serif;font-size:clamp(34px,9vw,46px);font-weight:600;line-height:1.02;margin:6px 0 4px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  #card .aemoji{font-size:46px;display:block;margin:6px 0 10px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.4))}
+  #card .rare{display:inline-block;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.28);color:#fff;margin-bottom:16px;backdrop-filter:blur(4px)}
+  #card .reading{font-size:16.5px;line-height:1.55;color:rgba(255,255,255,.96);max-width:34ch;margin:0 auto 18px;text-shadow:0 1px 16px rgba(0,0,0,.35)}
+  #card .traits{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  #card .trait{font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);color:#fff}
+  #card .meta{display:flex;justify-content:center;gap:22px;color:rgba(255,255,255,.92);font-size:13px;margin-bottom:6px}
+  #card .meta b{display:block;font-size:17px;font-weight:700;margin-top:2px}
+  #card .tag{margin-top:16px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+  .actions{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+  .actions .btnrow{gap:12px}
+  .actions .btnrow .btn{flex:1}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#fff;color:#10071f;font-weight:600;font-size:14px;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:50;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{margin-top:30px;text-align:center;color:#827ca5;font-size:12.5px;line-height:1.7}
+  footer a{color:#c8c2e8;text-decoration:none;border-bottom:1px solid rgba(200,194,232,.35)}
+  footer a:hover{color:#fff}
+  .tip{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-brd);color:#e8e4ff;font-size:13.5px;font-weight:600;text-decoration:none}
+  .tip:hover{border-color:rgba(255,255,255,.4)}
+  canvas#exp{position:fixed;left:-9999px;top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="dot"></span><b>Vibe Check</b></div>
+  <section class="screen center" id="s-intro">
+    <div class="orb-hero"><canvas id="heroOrb" width="520" height="520"></canvas></div>
+    <h1>What's your<br><span class="grad">aura</span>?</h1>
+    <p class="sub">Six tiny questions. One cosmic card that's unmistakably <em>you</em>. Made to be screenshotted.</p>
+    <input class="name-in" id="nameIn" maxlength="22" placeholder="your name (or vibe)" autocomplete="off" />
+    <div class="btnrow"><button class="btn" id="startBtn">Read my aura →</button></div>
+    <p class="privacy"><b>100% private.</b> No account, no tracking, no servers. Everything happens on your device and disappears when you close the tab.</p>
+  </section>
+  <section class="screen hide" id="s-quiz">
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="qnum" id="qnum">Question 1 of 6</div>
+    <h2 class="q" id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+  </section>
+  <section class="screen reveal hide" id="s-reveal">
+    <div class="orb-hero"><canvas id="revealOrb" width="520" height="520"></canvas></div>
+    <div class="scan" id="scanText">Reading your frequency…</div>
+  </section>
+  <section class="screen hide" id="s-result">
+    <div id="card">
+      <canvas class="cardOrb" id="cardOrb" width="700" height="900"></canvas>
+      <div class="cardInner">
+        <div class="kicker">Your aura is</div>
+        <span class="aemoji" id="rEmoji">✨</span>
+        <div class="aname" id="rName">—</div>
+        <div class="rare" id="rRare">—</div>
+        <div class="you" id="rYou"></div>
+        <p class="reading" id="rReading"></p>
+        <div class="traits" id="rTraits"></div>
+        <div class="meta">
+          <div>Element<b id="rElement">—</b></div>
+          <div>Frequency<b id="rFreq">—</b></div>
+          <div>Pairs with<b id="rPair">—</b></div>
+        </div>
+        <div class="tag">vibecheck · find your aura</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn full" id="saveBtn">⬇︎ Save my aura card</button>
+      <div class="btnrow">
+        <button class="btn ghost" id="shareBtn">Share</button>
+        <button class="btn ghost" id="againBtn">Try again</button>
+      </div>
+    </div>
+    <footer>
+      Built for fun. Your answers never leave this device.<br>
+      <a class="tip" id="tipLink" href="#" target="_blank" rel="noopener">☕ Tip the creator</a>
+    </footer>
+  </section>
+</div>
+<canvas id="exp" width="1080" height="1350"></canvas>
+<div class="toast" id="toast">Saved ✦</div>
+<script>
+/* Vibe Check — single-file, client-side aura reader. No network. No storage. */
+const TIP_URL = "https://ko-fi.com/";
+
+const AURAS = [
+  { id:"solar",  name:"Solar Flare",   emoji:"☀️", coord:[0.90,0.95,0.40], rare:18,
+    palette:["#FF512F","#F09819","#FFD86F"], element:"Fire",
+    traits:["Radiant","Bold","Magnetic"], pair:"Velvet Tide",
+    reading:"You walk in and the room gets 10% louder. People orbit your warmth without quite knowing why. You burn bright on purpose — and you'd rather flare than fade." },
+  { id:"electric", name:"Electric Bloom", emoji:"⚡", coord:[0.95,0.60,0.50], rare:14,
+    palette:["#FF2079","#7122FA","#00E5FF"], element:"Lightning",
+    traits:["Chaotic-creative","Quick","Untameable"], pair:"Lunar Frost",
+    reading:"Your brain has 47 tabs open and three of them are genius. You think in color and move in bursts. Stillness is your final boss — but your spark is the whole point." },
+  { id:"storm", name:"Storm Caller", emoji:"⛈️", coord:[0.80,0.30,0.62], rare:13,
+    palette:["#1F1C2C","#4A569D","#00C9FF"], element:"Air",
+    traits:["Intense","Loyal","Electric"], pair:"Golden Hour",
+    reading:"Calm on the surface, weather system underneath. You feel things in high voltage and protect your people like thunder protects rain. Underestimate you once — only once." },
+  { id:"oracle", name:"Midnight Oracle", emoji:"🌌", coord:[0.40,0.25,0.95], rare:11,
+    palette:["#0F0C29","#302B63","#8E2DE2"], element:"Void",
+    traits:["Intuitive","Deep","Mysterious"], pair:"Rose Quartz",
+    reading:"You knew before they said it. You read rooms like tarot and keep your best cards face-down. Old soul, night owl, quiet keeper of everyone's secrets — including your own." },
+  { id:"tide", name:"Velvet Tide", emoji:"🌊", coord:[0.35,0.40,0.80], rare:15,
+    palette:["#0F2027","#2C5364","#2BC0E4"], element:"Water",
+    traits:["Calm","Deep","Soothing"], pair:"Solar Flare",
+    reading:"You're the deep end people swim out to. Unhurried, unbothered, quietly pulling everything toward you. Your peace isn't passive — it's a force, and it always wins." },
+  { id:"rose", name:"Rose Quartz", emoji:"🌸", coord:[0.45,0.85,0.55], rare:16,
+    palette:["#FFAFBD","#FF6FD8","#C9B5FF"], element:"Heart",
+    traits:["Tender","Warm","Devoted"], pair:"Midnight Oracle",
+    reading:"You love loudly and remember everyone's coffee order. Soft is not the same as weak — your tenderness is a flex few can pull off. The group chat would collapse without you." },
+  { id:"golden", name:"Golden Hour", emoji:"🌅", coord:[0.55,0.92,0.42], rare:17,
+    palette:["#F6D365","#FDA085","#FF6FA5"], element:"Light",
+    traits:["Nostalgic","Warm","Easy"], pair:"Storm Caller",
+    reading:"Being around you feels like the last 20 minutes of a perfect day. You make ordinary moments feel cinematic and people feel remembered. Effortless glow, zero filter needed." },
+  { id:"frost", name:"Lunar Frost", emoji:"❄️", coord:[0.30,0.15,0.65], rare:9,
+    palette:["#83a4d4","#b6fbff","#E0EAFC"], element:"Ice",
+    traits:["Cool","Precise","Untouchable"], pair:"Electric Bloom",
+    reading:"Composed, clean, a little far away — like the moon being beautiful on purpose. You don't chase; you let things arrive. Cold? No. Just selective about your warmth." },
+  { id:"phantom", name:"Neon Phantom", emoji:"👾", coord:[0.85,0.45,0.70], rare:8,
+    palette:["#08F7FE","#09FBD3","#B621FE"], element:"Glitch",
+    traits:["Offbeat","Clever","Iconic"], pair:"Cosmic Latte",
+    reading:"You live three steps left of normal and it works flawlessly. Internet-fluent, reality-optional, impossible to clone. People screenshot the things you say. You're the rare drop." },
+  { id:"ember", name:"Ember Witch", emoji:"🔥", coord:[0.75,0.80,0.78], rare:10,
+    palette:["#870000","#FF416C","#FFB199"], element:"Flame",
+    traits:["Passionate","Wise","Fierce"], pair:"Lunar Frost",
+    reading:"Equal parts comfort and consequence. You feel everything down to the marrow and turn it into something powerful. People come to you for the truth — and the spell that fixes it." },
+  { id:"aurora", name:"Aurora Drift", emoji:"🌈", coord:[0.60,0.50,0.88], rare:4,
+    palette:["#00F5A0","#00D9F5","#A18CD1","#FF6FD8"], element:"Spectrum",
+    traits:["Rare","Dreamlike","Boundless"], pair:"Neon Phantom",
+    reading:"A genuinely rare frequency — you don't fit a single color, so you became all of them at once. Dreamy, expansive, impossible to box. The sky shows off when you're around." },
+  { id:"latte", name:"Cosmic Latte", emoji:"🪐", coord:[0.50,0.70,0.60], rare:5,
+    palette:["#6F4E37","#C9A26D","#F5E6CA"], element:"Stardust",
+    traits:["Cozy","Grounded","Infinite"], pair:"Aurora Drift",
+    reading:"The actual average color of the universe is a warm beige — and somehow, so are you: cosmic but cozy, vast but comforting. You're a whole galaxy that also makes a great cup of coffee." },
+];
+
+const QUESTIONS = [
+  { q:"It's 2am. What are you actually doing?", opts:[
+    {em:"🌀", t:"Spiraling beautifully on the internet", v:[0.80,0.50,0.50]},
+    {em:"🌙", t:"Deep one-on-one talk till sunrise", v:[0.30,0.70,0.95]},
+    {em:"😴", t:"Asleep, like a responsible legend", v:[0.20,0.55,0.30]},
+    {em:"🛠️", t:"Making something nobody asked for", v:[0.72,0.45,0.72]},
+  ]},
+  { q:"Pick a texture for your soul:", opts:[
+    {em:"🟣", t:"Velvet", v:[0.40,0.82,0.70]},
+    {em:"📺", t:"Static & glitch", v:[0.95,0.40,0.50]},
+    {em:"🧊", t:"Cool glass", v:[0.30,0.18,0.62]},
+    {em:"🏜️", t:"Warm sand", v:[0.45,0.92,0.40]},
+  ]},
+  { q:"Your toxic trait, lovingly:", opts:[
+    {em:"🎯", t:"I'm right (most of the time)", v:[0.70,0.55,0.50]},
+    {em:"👻", t:"I disappear, then reappear", v:[0.50,0.30,0.82]},
+    {em:"📢", t:"I feel everything at max volume", v:[0.85,0.85,0.72]},
+    {em:"📋", t:"I plan the vibe, then don't show", v:[0.40,0.50,0.50]},
+  ]},
+  { q:"Choose a sky:", opts:[
+    {em:"⛈️", t:"Thunderstorm", v:[0.80,0.30,0.65]},
+    {em:"🌅", t:"Golden hour", v:[0.50,0.95,0.40]},
+    {em:"🌌", t:"Aurora borealis", v:[0.60,0.50,0.90]},
+    {em:"🌑", t:"Deep space", v:[0.35,0.20,0.95]},
+  ]},
+  { q:"At the function, you are…", opts:[
+    {em:"🌟", t:"The main character", v:[0.95,0.85,0.35]},
+    {em:"🕶️", t:"The mysterious one people ask about", v:[0.45,0.30,0.85]},
+    {em:"🤗", t:"The emotional support friend", v:[0.40,0.90,0.60]},
+    {em:"💨", t:"Already gone without saying bye", v:[0.50,0.35,0.55]},
+  ]},
+  { q:"Pick a power:", opts:[
+    {em:"🔮", t:"Read minds", v:[0.50,0.40,0.95]},
+    {em:"⏸️", t:"Stop time", v:[0.40,0.45,0.70]},
+    {em:"💡", t:"Literally glow", v:[0.85,0.85,0.45]},
+    {em:"🌀", t:"Teleport out of awkward moments", v:[0.60,0.45,0.40]},
+  ]},
+];
+
+const STRETCH=3.0;
+const AURA_MEAN=(()=>{const m=[0,0,0];let c=0;QUESTIONS.forEach(q=>q.opts.forEach(o=>{for(let i=0;i<3;i++)m[i]+=o.v[i];c++;}));return m.map(x=>x/c);})();
+
+function hashStr(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h>>>0;}
+function rngFrom(seed){let x=seed||123456789;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};}
+
+let userName="";
+let answers=[];
+let result=null;
+const $=id=>document.getElementById(id);
+const screens={intro:$("s-intro"),quiz:$("s-quiz"),reveal:$("s-reveal"),result:$("s-result")};
+function show(name){for(const k in screens)screens[k].classList.toggle("hide",k!==name);window.scrollTo({top:0,behavior:"smooth"});}
+
+function computeAura(name,ans){
+  const sum=[0,0,0];
+  ans.forEach(v=>{sum[0]+=v[0];sum[1]+=v[1];sum[2]+=v[2];});
+  const n=ans.length||1;
+  const p=[sum[0]/n,sum[1]/n,sum[2]/n];
+  const seed=hashStr(name.toLowerCase()+"|"+ans.map(v=>v.join(",")).join(";"));
+  const rnd=rngFrom(seed);
+  const jp=p.map((x,i)=>{
+    const s=AURA_MEAN[i]+(x-AURA_MEAN[i])*STRETCH;
+    return Math.max(0,Math.min(1, s+(rnd()-.5)*0.10));
+  });
+  let best=null,bd=1e9;
+  AURAS.forEach(a=>{
+    const dw=[1,1,1.1];
+    let d=0;for(let i=0;i<3;i++){const x=(jp[i]-a.coord[i])*dw[i];d+=x*x;}
+    if(d<bd){bd=d;best=a;}
+  });
+  const freq=100+Math.floor(rnd()*899);
+  const rarePct=Math.max(2, Math.min(48, best.rare + Math.floor((rnd()-.5)*6)));
+  return {aura:best,freq,rarePct,seed};
+}
+
+function hexToRgb(h){const m=h.replace('#','');return [parseInt(m.substring(0,2),16),parseInt(m.substring(2,4),16),parseInt(m.substring(4,6),16)];}
+function drawOrb(ctx,W,H,palette,t,seed){
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2, cy=H/2;
+  const blobs=palette.length+3;
+  ctx.globalCompositeOperation="lighter";
+  for(let i=0;i<blobs;i++){
+    const col=palette[i%palette.length];
+    const [r,g,b]=hexToRgb(col);
+    const phase=i*1.7+ (seed%100)/15;
+    const orbit=Math.min(W,H)*(0.16+0.10*((i%3)));
+    const sp=0.5+ (i%4)*0.16;
+    const x=cx+Math.cos(t*sp+phase)*orbit*(0.6+0.4*Math.sin(t*0.5+i));
+    const y=cy+Math.sin(t*sp*0.9+phase)*orbit*(0.6+0.4*Math.cos(t*0.4+i));
+    const rad=Math.min(W,H)*(0.20+0.12*Math.abs(Math.sin(t*0.6+i)));
+    const grd=ctx.createRadialGradient(x,y,0,x,y,rad);
+    grd.addColorStop(0,`rgba(${r},${g},${b},0.55)`);
+    grd.addColorStop(0.5,`rgba(${r},${g},${b},0.22)`);
+    grd.addColorStop(1,`rgba(${r},${g},${b},0)`);
+    ctx.fillStyle=grd;
+    ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill();
+  }
+  const core=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(W,H)*0.34);
+  core.addColorStop(0,"rgba(255,255,255,0.32)");
+  core.addColorStop(0.4,"rgba(255,255,255,0.06)");
+  core.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,Math.min(W,H)*0.34,0,Math.PI*2);ctx.fill();
+  ctx.globalCompositeOperation="source-over";
+}
+let animPalette=["#7122FA","#FF2079","#00E5FF"], animSeed=7;
+function startLoop(canvas){
+  const ctx=canvas.getContext("2d");
+  let t0=performance.now();
+  function frame(now){
+    if(!canvas.isConnected || canvas.offsetParent===null){requestAnimationFrame(frame);return;}
+    const t=(now-t0)/1000;
+    drawOrb(ctx,canvas.width,canvas.height,animPalette,t,animSeed);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function startCardLoop(){
+  const c=$("cardOrb");const ctx=c.getContext("2d");let t0=performance.now();
+  function frame(now){
+    if(screens.result.classList.contains("hide")){requestAnimationFrame(frame);return;}
+    const t=(now-t0)/1000;
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.fillStyle="rgba(10,8,26,0.55)";ctx.fillRect(0,0,c.width,c.height);
+    drawOrb(ctx,c.width,c.height, result?result.aura.palette:animPalette, t*0.7, result?result.seed:7);
+    const v=ctx.createRadialGradient(c.width/2,c.height*0.42,0,c.width/2,c.height*0.42,c.height*0.7);
+    v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,0.45)");
+    ctx.fillStyle=v;ctx.fillRect(0,0,c.width,c.height);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+let qIndex=0;
+function renderQuestion(){
+  const item=QUESTIONS[qIndex];
+  $("qnum").textContent=`Question ${qIndex+1} of ${QUESTIONS.length}`;
+  $("qtext").textContent=item.q;
+  $("progBar").style.width=`${(qIndex/QUESTIONS.length)*100}%`;
+  const wrap=$("opts");wrap.innerHTML="";
+  item.opts.forEach(o=>{
+    const b=document.createElement("button");
+    b.className="opt";
+    b.innerHTML=`<span class="em">${o.em}</span><span>${o.t}</span>`;
+    b.onclick=()=>{answers[qIndex]=o.v;next();};
+    wrap.appendChild(b);
+  });
+  screens.quiz.style.animation="none";void screens.quiz.offsetWidth;screens.quiz.style.animation="";
+}
+function next(){
+  qIndex++;
+  if(qIndex<QUESTIONS.length){renderQuestion();}
+  else{$("progBar").style.width="100%";runReveal();}
+}
+function runReveal(){
+  result=computeAura(userName,answers);
+  animPalette=result.aura.palette;animSeed=result.seed;
+  show("reveal");
+  const lines=["Reading your frequency…","Mixing your colors…","Consulting the cosmos…","Almost got it…"];
+  let i=0;$("scanText").textContent=lines[0];
+  const iv=setInterval(()=>{i++;if(i<lines.length){$("scanText").textContent=lines[i];}},650);
+  setTimeout(()=>{clearInterval(iv);renderResult();},2700);
+}
+function renderResult(){
+  const a=result.aura;
+  $("rEmoji").textContent=a.emoji;
+  $("rName").textContent=a.name;
+  $("rName").style.color="#fff";
+  $("rRare").textContent=`Only ${result.rarePct}% share this aura`;
+  $("rYou").textContent= userName? `— ${userName} —` : "";
+  $("rReading").textContent=a.reading;
+  const tw=$("rTraits");tw.innerHTML="";
+  a.traits.forEach(t=>{const s=document.createElement("span");s.className="trait";s.textContent=t;tw.appendChild(s);});
+  $("rElement").textContent=a.element;
+  $("rFreq").textContent=result.freq+" Hz";
+  $("rPair").textContent=a.pair;
+  $("card").style.background=`linear-gradient(160deg, ${a.palette[0]}33, ${a.palette[a.palette.length-1]}22)`;
+  show("result");
+}
+
+function wrapText(ctx,text,x,y,maxW,lh){
+  const words=text.split(" ");let line="";let yy=y;
+  for(let i=0;i<words.length;i++){
+    const test=line+words[i]+" ";
+    if(ctx.measureText(test).width>maxW && line){ctx.fillText(line.trim(),x,yy);line=words[i]+" ";yy+=lh;}
+    else line=test;
+  }
+  ctx.fillText(line.trim(),x,yy);return yy;
+}
+async function buildExport(){
+  await document.fonts.ready;
+  const c=$("exp");const W=c.width,H=c.height;const ctx=c.getContext("2d");
+  const a=result.aura;
+  ctx.fillStyle="#0b0a1f";ctx.fillRect(0,0,W,H);
+  drawOrb(ctx,W,H*0.66,a.palette,2.2,result.seed);
+  let g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"rgba(11,10,31,0.45)");g.addColorStop(0.45,"rgba(11,10,31,0.15)");g.addColorStop(0.8,"rgba(11,10,31,0.75)");g.addColorStop(1,"rgba(11,10,31,0.95)");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(255,255,255,0.18)";ctx.lineWidth=3;roundRect(ctx,24,24,W-48,H-48,40);ctx.stroke();
+  ctx.textAlign="center";
+  ctx.fillStyle="rgba(255,255,255,0.75)";ctx.font="600 26px 'Space Grotesk',sans-serif";
+  ctx.fillText("V I B E   C H E C K", W/2, 96);
+  ctx.font="120px serif";ctx.fillText(a.emoji,W/2,H*0.40);
+  ctx.fillStyle="rgba(255,255,255,0.8)";ctx.font="600 28px 'Space Grotesk',sans-serif";
+  ctx.fillText("YOUR AURA IS", W/2, H*0.46);
+  ctx.fillStyle="#fff";ctx.font="600 92px 'Fraunces',serif";
+  ctx.fillText(a.name, W/2, H*0.535);
+  const pillTxt=`Only ${result.rarePct}% share this aura`;
+  ctx.font="600 30px 'Space Grotesk',sans-serif";
+  const pw=ctx.measureText(pillTxt).width+56;
+  ctx.fillStyle="rgba(0,0,0,0.3)";roundRect(ctx,(W-pw)/2,H*0.555,pw,58,29);ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,0.3)";ctx.lineWidth=2;roundRect(ctx,(W-pw)/2,H*0.555,pw,58,29);ctx.stroke();
+  ctx.fillStyle="#fff";ctx.fillText(pillTxt,W/2,H*0.555+39);
+  if(userName){ctx.fillStyle="rgba(255,255,255,0.92)";ctx.font="500 34px 'Space Grotesk',sans-serif";ctx.fillText("— "+userName+" —",W/2,H*0.625);}
+  ctx.fillStyle="rgba(255,255,255,0.95)";ctx.font="400 36px 'Space Grotesk',sans-serif";
+  wrapText(ctx,a.reading,W/2,H*0.685,W-200,50);
+  ctx.font="600 30px 'Space Grotesk',sans-serif";
+  const traits=a.traits;let totalW=0;const gaps=24,padX=28;
+  const widths=traits.map(t=>ctx.measureText(t).width+padX*2);
+  totalW=widths.reduce((s,w)=>s+w,0)+gaps*(traits.length-1);
+  let tx=(W-totalW)/2;const ty=H*0.82;
+  traits.forEach((t,i)=>{
+    ctx.fillStyle="rgba(255,255,255,0.16)";roundRect(ctx,tx,ty,widths[i],56,28);ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,0.28)";ctx.lineWidth=2;roundRect(ctx,tx,ty,widths[i],56,28);ctx.stroke();
+    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(t,tx+widths[i]/2,ty+38);
+    tx+=widths[i]+gaps;
+  });
+  ctx.textAlign="center";ctx.fillStyle="rgba(255,255,255,0.85)";ctx.font="500 28px 'Space Grotesk',sans-serif";
+  ctx.fillText(`${a.element}   ·   ${result.freq} Hz   ·   pairs with ${a.pair}`, W/2, H*0.90);
+  ctx.fillStyle="rgba(255,255,255,0.6)";ctx.font="600 26px 'Space Grotesk',sans-serif";
+  ctx.fillText("find your aura", W/2, H*0.955);
+  return c;
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
+async function saveCard(){
+  toast("Painting your card…");
+  const c=await buildExport();
+  c.toBlob(blob=>{
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;link.download=`my-aura-${result.aura.id}.png`;
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    toast("Saved ✦ now post it");
+  },"image/png");
+}
+async function shareCard(){
+  const text=`My aura is ${result.aura.name} ${result.aura.emoji} — only ${result.rarePct}% share it. What's yours?`;
+  const url=location.href.split("#")[0];
+  try{
+    const c=await buildExport();
+    const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+    const file=new File([blob],"my-aura.png",{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],text,url});
+      return;
+    }
+    if(navigator.share){await navigator.share({text,url});return;}
+  }catch(e){if(e&&e.name==="AbortError")return;}
+  try{await navigator.clipboard.writeText(`${text} ${url}`);toast("Copied — paste it anywhere ✦");}
+  catch(_){toast("Press ⬇︎ to save, then post it");}
+}
+
+$("tipLink").href=TIP_URL;
+$("startBtn").onclick=()=>{
+  userName=$("nameIn").value.trim().slice(0,22);
+  qIndex=0;answers=[];
+  show("quiz");renderQuestion();
+};
+$("nameIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("startBtn").click();});
+$("saveBtn").onclick=saveCard;
+$("shareBtn").onclick=shareCard;
+$("againBtn").onclick=()=>{$("nameIn").value=userName;show("intro");};
+startLoop($("heroOrb"));
+startLoop($("revealOrb"));
+startCardLoop();
+</script>
+</body>
+</html>
